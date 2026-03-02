@@ -1,0 +1,372 @@
+<html>
+
+
+<head>
+
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+    <style>
+        .row {
+            display: flex;
+        }
+
+        .col {
+            flex: 50%;
+        }
+
+        .row-icon {
+            margin-bottom: 25px;
+        }
+
+        .name-heading {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 20px;
+            line-height: 28px;
+            color: #1B51A6;
+            margin: 0px;
+            width: 300px;
+        } 
+
+        .your-role {
+            height: 19px;
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 19px;
+            color: #161F26;
+            margin: 4px 0px 0px 0px;
+            width: 200px;
+		    height: auto;
+        } 
+
+        .template-headings {
+            height: 22px;
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 22px;
+            color: #1B51A6;
+            margin: 26px 0px 0px 0px;
+        } 
+
+        .details-info {
+            /* height: 13px; */
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 11px;
+            line-height: 13px;
+            color: #161F26;
+        } 
+
+        .career-desc {
+            /* height: 74px; */
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 17px;
+            color: #57585B;
+            margin: 9px 0px 0px 0px;
+        } 
+
+        .garduation-year {
+            height: 19px;
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 19px;
+            color: #2F3135;
+        } 
+
+        .graduation-year {
+            margin-bottom: 0px;
+            /* height: 19px; */
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 19px;
+            color: #2F3135;
+            margin: 15px 0px 0px 0px;
+        } 
+
+        .education-type {
+            margin-bottom: 0px;
+            height: 15px;
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 15px;
+            letter-spacing: -0.28px;
+            color: #57585B;
+            margin: 0px 0px 4px 0px;
+        } 
+
+        .job-role-experience {
+            margin: 4px 0px 12px 0px;
+            /* height: 17px; */
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 17px;
+            color: #57585B;
+        } 
+
+        .user-skill {
+            height: auto;
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 17px;
+            color: #2F3135;
+            margin: 12px 0px 12px 0px;
+        } 
+
+        .unorder-list {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 17px;
+            letter-spacing: -0.28px;
+            color: #57585B;
+            margin: 0px 0px 5px 0px;
+        } 
+
+        .container {
+            padding: 49.5px 24px 24px 24px;
+            margin: 0px;
+        } 
+
+        .year-of-graduation {
+            height: 13px;
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 11px;
+            line-height: 13px;
+            color: #2F3135;
+        } 
+
+        .job-responsibilities {
+            /* height: 15px; */
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 15px;
+            letter-spacing: -0.28px;
+            color: #2F3135;
+            margin: 0px 0px 6px 0px;
+        }
+        .email-present{
+            margin-left: -50px;
+        }
+
+    </style>
+</head>
+ 
+
+<body style="background: #F8F9FA;
+border: 1.6px solid #478FC2;
+border-radius: 10px;
+margin:20px">
+    <div class="container">
+        <div class="row row-icon" >
+        <div class="col">
+
+            <img src="https://yuwspkdevstr3.blob.core.windows.net/uploadresume-test/Rectangle%201335.svg" style="flex-shrink: 0;" alt="msg img" />
+
+            </div>
+            </div>
+        <div class="row" style="margin-bottom: 10px;">
+            <div class="col">
+                <%if (data.profile[0].full_name != null && data.profile[0].full_name != "undefined" && data.profile[0].full_name != "null" && data.profile[0].full_name != "" ) { %>
+                <h3 class="name-heading" style="word-wrap: break-word;margin-right: 15px;"><%= data.profile[0].full_name %></h3>
+                <% } %>
+                <%if (data.profile[0].education_level != null && data.profile[0].education_level != "undefined" && data.profile[0].education_level != "null" && data.profile[0].education_level != "") { %>
+                <h5 class="your-role" style="word-wrap: break-word;margin-right: 15px;"><%= data.profile[0].education_level %></h5>
+                <% } %>
+            </div>
+            <div class="col <%= (data.resume[0].profile_photo_url != null && data.resume[0].profile_photo_url != 'undefined' && data.resume[0].profile_photo_url != 'null' && data.resume[0].profile_photo_url != '') ? 'email-present' : 'margin-left: 0px;' %>">
+                <div style = "display: flex;">
+                    <img src="<%= link.email %>" alt="msg img" width="12px" height="12px" style="margin-bottom: -3px;flex-shrink: 0;margin-right: 5px;" />
+                    <%if (data.profile[0].email_id != null && data.profile[0].email_id != "undefined" && data.profile[0].email_id != "null" && data.profile[0].email_id != "") { %>
+                    <span class="details-info">
+                        <%= data.profile[0].email_id %>
+                    </span>
+                    <% } %>
+                </div>
+                <div style="margin-top: 5px;">
+                <%if (data.profile[0].primary_phone_number != null && data.profile[0].primary_phone_number != "undefined" && data.profile[0].primary_phone_number != "null" && data.profile[0].primary_phone_number != "") { %>
+                <img src="<%= link.call %>" alt="msg img" width="12px" height="12px" />
+                <!-- <img src="../../../assets/images/template-call.svg" alt="msg img" width="12px" height="12px"> -->
+                <span class="details-info">
+                    <%= data.profile[0].primary_phone_number %> 
+                </span>
+                <% } %>
+
+                <%if (data.profile[0].secondary_phone_number != null && data.profile[0].secondary_phone_number != "undefined" && data.profile[0].secondary_phone_number != "null" && data.profile[0].secondary_phone_number != "" && data.profile[0].secondary_phone_number != undefined) { %>
+                    <span class="details-info">
+                        | <%= data.profile[0].secondary_phone_number %>
+                    </span>
+                <% } %>
+                <br/>
+                </div>
+                <div style = "display: flex;margin-top: 7px;">
+                <img src="<%= link.location %>" alt="msg img" width="12px" height="12px" style="flex-shrink: 0;margin-right: 5px;"/>
+                <!-- <img src="../../../assets/images/temp-location.svg" alt="msg img" width="12px" height="12px"> -->
+                <%if (data.profile[0].current_address != null && data.profile[0].current_address != "undefined" && data.profile[0].current_address != "null" && data.profile[0].current_address != "") { %>
+                <span class="details-info">
+                    <%= data.profile[0].current_address %>
+                </span><br />
+                <% } %>
+            </div>
+                <img src="<%= link.dob %>" alt="msg img" width="12px" height="12px" />
+                <!-- <img src="../../../assets/images/date.svg" alt="msg img" width="12px" height="12px"> -->
+                <%if (data.profile[0].date_of_birth != null && data.profile[0].date_of_birth != "undefined" && data.profile[0].date_of_birth != "null" && data.profile[0].date_of_birth != "") { %>
+                <span class="details-info">
+                    <%= data.profile[0].date_of_birth %>
+                </span>
+                <% } %>
+            </div>
+            <%if (data.resume[0].profile_photo_url != null && data.resume[0].profile_photo_url != "undefined" && data.resume[0].profile_photo_url != "null" && data.resume[0].profile_photo_url != "") { %>
+            <div class="col">
+                <img class="user-profile-image" style="float:right;margin-right:40px;border-radius: 100%;border: 8px solid #478FC2;margin-top: -15px;"
+                    src="<%= data.resume[0].profile_photo_url %>" alt="profile image" width="100px" height="100px">
+            </div>
+            <% } %>
+        </div>
+        <%if (data.resume[0].career_objective != null && data.resume[0].career_objective != "undefined" && data.resume[0].career_objective != "null" && data.resume[0].career_objective != "") { %>
+        <div class="row">
+            <div class="col">
+                <h3 style="margin-top: 30px;" class="template-headings">Career objectives</h3>
+                    <p class="career-desc" style="word-wrap: normal;">
+                        <%= data.resume[0].career_objective %>
+                    </p>                    
+                </div>                
+            </div>
+            <% } %>
+        <div class="row">
+            <div class="col-6" style="word-wrap: normal;">
+                <div>
+                    <h3 class="template-headings">Education details</h3>
+                    <%data.education.forEach(function(education) {%>
+                        <%if (education.education_institute_name != null && education.education_institute_name != "undefined" && education.education_institute_name != "null" && education.education_institute_name != "") { %>
+                        <h5 class="graduation-year">
+                            <%=education.education_institute_name%>
+                            <%if (education.grade_start_date == education.grade_end_date) { %>
+                                <span class="year-of-graduation">(<%=education.grade_start_date%>)</span>
+                                <%} else { %>
+                                <span class="year-of-graduation">(<%=education.grade_start_date%>-<%=education.grade_end_date%>)</span>
+                                <% } %>
+                        </h5>
+                        <% } %>
+                        <div style="margin: 9px 0px 0px 0px;">
+                            <%if (education.education_grade != null && education.education_grade != "undefined" && education.education_grade != "null" && education.education_grade != "" ) { %>
+                            <p class="education-type">
+                                <%=education.education_grade%>
+                            </p>
+                            <% } %>
+                            <%if (education.education_institute_address != null && education.education_institute_address != "undefined" && education.education_institute_address != "null" && education.education_institute_address != "") { %>
+                            <p class="education-type">
+                                <%=education.education_institute_address%>
+                            </p>
+                            <% } %>
+                            <%if (education.percentage_range != null && education.percentage_range != "undefined" && education.percentage_range != "null" && education.percentage_range != "") { %>
+                            <p class="education-type" style="margin-bottom:16px">
+                                <%=education.percentage_range%>
+                            </p>
+                            <% } %>
+                        </div>
+                        <%});%>
+                </div>
+                <div style="margin-top: 36px;">
+                    <h3 class="template-headings">Skills</h3>
+                    <%data.skills.forEach(function(skill) {%>
+                        <p class="user-skill">
+                            <%=skill && skill.preferred_skill_name && skill.preferred_skill_name != "undefined" ? skill.preferred_skill_name : ''%>
+                            <!-- <%if (skill.preferred_skill_proficiency == "Excellent") { %>
+                            <img src="<%= link %>/Vector.svg" alt="msg img" width="12px" height="12px" />
+                            <% } %> -->
+                            <% switch(skill.preferred_skill_proficiency) {
+                                case 'Excellent' : %>
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <% break;
+                                case 'Intermediate' : %>
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <% break;
+                                case 'Very Good' : %>
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <% break;
+                                case 'Good' : %>
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <% break;
+                                case 'Beginner' : %>
+                                <img src="<%= link.star %>" alt="msg img" width="12px" height="12px" />
+                                <% break;
+                                default : %>
+                                <% break;
+                                }
+                                %>
+                        </p>
+
+                        <%});%>
+                </div>
+            </div>
+            <div class="col-6" style="word-wrap: normal;">
+                <%if (data.experience.length > 0 && data.experience[0].company_name != null ) { %>
+                <h3 class="template-headings">Work experience</h3>
+                <% } %>
+                <%if (data.experience.length > 0) { %>
+                <%data.experience.forEach(function(experience) {%>  
+                    <h5 class="graduation-year">
+                        <%=experience.company_name%>
+                        <%if (experience.job_start_date == experience.job_end_date) { %>
+                            <%if (experience.job_start_date != null && experience.job_end_date != null) { %>
+                            <span class="year-of-graduation">(<%=experience.job_start_date%>)</span>
+                            <%} else { %>
+                                <span class="year-of-graduation"></span>
+                                <% } %>
+                            <%} else { %>
+                            <%if (experience.job_start_date != null && experience.job_end_date != null) { %>
+                            <span class="year-of-graduation">(<%=experience.job_start_date%>-<%=experience.job_end_date%>)</span>
+                            <% } %>
+                            <% } %>
+                    </h5>
+                    <h4 class="job-role-experience">
+                        <%=experience.performed_job_role%>
+                    </h4>
+                    <h5 class="job-responsibilities">
+                        <%=experience.performed_job_responsibilities%>
+                    </h5>
+                    <%});%>
+                    <% } %>
+            </div> 
+
+        </div>
+
+    </div>
+
+</body>
+
+
+</html>

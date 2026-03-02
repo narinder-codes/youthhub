@@ -1,0 +1,4 @@
+export enum IMAGE_TAGS {
+    GALLERY_IMAGES = 1,
+    SOCIAL_ACTIVITIES = 2
+}
